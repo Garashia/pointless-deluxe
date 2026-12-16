@@ -756,7 +756,10 @@ function mount(canvas) {
   function frame(now) {
     frameId = null;
     if (!canRun()) return;
-    const dt = Math.min(.1,Math.max(0,(now - previous) / 1000));
+    // One-shot effects follow elapsed visible time, including dropped frames.
+    // Clamp only continuous simulations so they do not jump after a long frame.
+    const elapsed = Math.max(0,(now - previous) / 1000);
+    const dt = oneShot ? elapsed : Math.min(.1,elapsed);
     if (dt < 1 / 65) {
       frameId = requestAnimationFrame(frame);
       return;
@@ -832,6 +835,7 @@ function mount(canvas) {
   run.addEventListener('click',() => {
     seed = (seed + 1 + Math.floor(Math.random() * 99999)) % 100000;
     time = paused ? (oneShot ? duration : 2.1) : 0;
+    previous = performance.now();
     Object.assign(point,still());
     Object.assign(target,still());
     nextTrail = 0;

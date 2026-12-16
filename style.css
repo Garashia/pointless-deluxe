@@ -10,7 +10,7 @@
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 * {box-sizing: border-box}
-html {scroll-behavior: smooth; scroll-padding-block-start: 20px}
+html {scroll-behavior: smooth; scroll-padding-block-start: 20px; scrollbar-gutter: stable}
 body {
   margin: 0;
   background: var(--dark);
@@ -273,7 +273,10 @@ button {touch-action: manipulation}
 @keyframes retreat {to {clip-path: inset(0 0 100% 0); transform: translateY(-3%)}}
 @media(prefers-reduced-motion: no-preference) {
   @view-transition {navigation: auto}
-  ::view-transition-group(root) {background: var(--accent)}
+  /* The snapshots must not intercept a second navigation or a control tap. */
+  ::view-transition, ::view-transition-group(root), ::view-transition-image-pair(root),
+  ::view-transition-old(root), ::view-transition-new(root) {pointer-events: none}
+  ::view-transition-group(root) {background: var(--lime)}
   ::view-transition-old(root) {animation: retreat .46s cubic-bezier(.7,0,.3,1) both}
   ::view-transition-new(root) {animation: wipe .46s .055s cubic-bezier(.7,0,.3,1) both}
   .reveal {animation: emerge .78s var(--ease) backwards}
