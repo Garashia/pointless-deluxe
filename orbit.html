@@ -1,1 +1,70 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171915"><meta name="description" content="何もしないことを最高に美しく。"><title>Orbital Ritual | POINTLESS DELUXE</title><link rel="stylesheet" href="style.css"><script src="main.js" defer></script><script src="experiments.js" defer></script></head><body class="art-page" style="--accent:#b6b9ff;--art-bg:#0d1026" data-page="orbit"><div class="transition" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div><div class="shell"><nav class="nav" aria-label="メインナビゲーション"><a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a><div class="nav-links"><a href="index.html">HOME</a><a href="button.html">BUTTON</a><a href="clock.html">TIME</a><a href="index.html#collection">COLLECTION</a></div><span class="nav-clock" data-clock>00:00:00</span></nav><main><header class="page-head visual-head"><div><div class="eyebrow reveal">SPACE / ORBITS</div><h1 class="page-title visual-title reveal">Orbital Ritual</h1><p class="intro reveal">回転する点たち。指を近づけると、軌道がわずかに歪む。</p></div><div class="index-mark reveal">05<span> / 24</span></div></header><section class="visual-stage reveal" aria-label="Orbital Ritual の動く作品"><canvas data-art="orbit" aria-label="回転する点たち。指を近づけると、軌道がわずかに歪む。"></canvas><div class="canvas-top"><span><i></i> SPACE / ORBITS</span><span data-seed>SEED —</span></div><div class="canvas-bottom"><span data-art-status role="status">LIVE / 観察中</span><span>移動・タッチで反応</span></div></section><div class="art-controls"><button class="pill" data-regenerate>軌道を再生成<span>↻</span></button><button class="ghost" data-freeze aria-pressed="false">一時停止</button><label class="speed-label">速度 <input data-speed-range aria-label="アニメーション速度" type="range" min="0.25" max="2.5" value="1" step="0.25"></label></div><nav class="art-navigation" aria-label="次の作品"><a href="noise.html" class="art-link">← <span>White Noise</span></a><a href="index.html#collection" class="art-link">全作品</a><a href="glitch.html" class="art-link"><span>Signal Lost</span> →</a></nav></main><footer class="footer"><span>POINTLESS DELUXE © 2026</span><span>NOTHING, BUT MAKE IT NICE.</span></footer></div></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="小さな惑星の群れ。指を近づけると軌道が歪みます。">
+  <title>Orbital Ritual | POINTLESS DELUXE</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+  <script src="experiments.js?v=3" defer></script>
+</head>
+<body id="top" data-page="orbit" style="--accent:#b6b9ff;--art-bg:#0d1026">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="shell">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="button.html">BUTTON</a>
+        <a href="clock.html">TIME</a>
+        <a href="index.html#collection">COLLECTION</a>
+      </div>
+      <time class="nav-clock" data-clock aria-label="端末の時刻">--:--:--</time>
+    </nav>
+    <main id="main">
+      <header class="page-head">
+        <div class="art-meta reveal">
+          <span class="eyebrow">SPACE / ORBITS</span>
+          <span class="index-mark"><b>05</b> / 24</span>
+        </div>
+        <h1 class="page-title reveal" lang="en">Orbital Ritual</h1>
+        <p class="intro reveal">小さな惑星の群れ。指を近づけると軌道が歪みます。</p>
+      </header>
+      <section class="visual-stage reveal" aria-label="Orbital Ritual">
+        <canvas data-art="orbit" role="img" aria-label="小さな惑星の群れ。指を近づけると軌道が歪みます。">この作品の表示には Canvas が必要です。</canvas>
+      </section>
+      <div class="art-controls">
+        <button class="pill" data-regenerate type="button">軌道を再生成 <span aria-hidden="true">↻</span></button>
+        <button class="ghost" data-freeze type="button">一時停止</button>
+        <label class="speed-label">速度
+          <input id="speed" data-speed-range type="range" min="0.25" max="2.5" value="1" step="0.25">
+          <output data-speed-value for="speed">1×</output>
+        </label>
+      </div>
+      <div class="art-readout">
+        <span data-art-status role="status">準備中</span>
+        <span data-seed></span>
+      </div>
+      <noscript>作品を動かすには JavaScript を有効にしてください。</noscript>
+      <nav class="art-navigation" aria-label="作品を巡る">
+        <a class="art-link" rel="prev" href="noise.html">
+          <span>← 前の作品 04</span>
+          <strong lang="en">White Noise</strong>
+        </a>
+        <a class="all-works" href="index.html#work-orbit">全作品</a>
+        <a class="art-link" rel="next" href="glitch.html">
+          <span>次の作品 06 →</span>
+          <strong lang="en">Signal Lost</strong>
+        </a>
+      </nav>
+    </main>
+    <footer class="footer">
+      <span>POINTLESS DELUXE © 2026</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

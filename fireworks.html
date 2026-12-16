@@ -1,1 +1,70 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171915"><meta name="description" content="何もしないことを最高に美しく。"><title>Celebration of Nothing | POINTLESS DELUXE</title><link rel="stylesheet" href="style.css"><script src="main.js" defer></script><script src="experiments.js" defer></script></head><body class="art-page" style="--accent:#ffcfdf;--art-bg:#100e1c" data-page="fireworks"><div class="transition" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div><div class="shell"><nav class="nav" aria-label="メインナビゲーション"><a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a><div class="nav-links"><a href="index.html">HOME</a><a href="button.html">BUTTON</a><a href="clock.html">TIME</a><a href="index.html#collection">COLLECTION</a></div><span class="nav-clock" data-clock>00:00:00</span></nav><main><header class="page-head visual-head"><div><div class="eyebrow reveal">LIGHT / BURST</div><h1 class="page-title visual-title reveal">Celebration of Nothing</h1><p class="intro reveal">何も達成していないことを祝う。紙吹雪ならぬ光の花火。</p></div><div class="index-mark reveal">24<span> / 24</span></div></header><section class="visual-stage reveal" aria-label="Celebration of Nothing の動く作品"><canvas data-art="fireworks" aria-label="何も達成していないことを祝う。紙吹雪ならぬ光の花火。"></canvas><div class="canvas-top"><span><i></i> LIGHT / BURST</span><span data-seed>SEED —</span></div><div class="canvas-bottom"><span data-art-status role="status">LIVE / 観察中</span><span>移動・タッチで反応</span></div></section><div class="art-controls"><button class="pill" data-regenerate>祝う<span>↻</span></button><button class="ghost" data-freeze aria-pressed="false">一時停止</button><label class="speed-label">速度 <input data-speed-range aria-label="アニメーション速度" type="range" min="0.25" max="2.5" value="1" step="0.25"></label></div><nav class="art-navigation" aria-label="次の作品"><a href="stamp.html" class="art-link">← <span>Official Nothing</span></a><a href="index.html#collection" class="art-link">全作品</a><a href="bauhaus.html" class="art-link"><span>Shape Assembly</span> →</a></nav></main><footer class="footer"><span>POINTLESS DELUXE © 2026</span><span>NOTHING, BUT MAKE IT NICE.</span></footer></div></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="何も達成していないことを祝おう。好きな場所をタップすると花火が開きます。">
+  <title>Celebration of Nothing | POINTLESS DELUXE</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+  <script src="experiments.js?v=3" defer></script>
+</head>
+<body id="top" data-page="fireworks" style="--accent:#ffcfdf;--art-bg:#100e1c">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="shell">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="button.html">BUTTON</a>
+        <a href="clock.html">TIME</a>
+        <a href="index.html#collection">COLLECTION</a>
+      </div>
+      <time class="nav-clock" data-clock aria-label="端末の時刻">--:--:--</time>
+    </nav>
+    <main id="main">
+      <header class="page-head">
+        <div class="art-meta reveal">
+          <span class="eyebrow">LIGHT / BURST</span>
+          <span class="index-mark"><b>24</b> / 24</span>
+        </div>
+        <h1 class="page-title reveal" lang="en">Celebration of Nothing</h1>
+        <p class="intro reveal">何も達成していないことを祝おう。好きな場所をタップすると花火が開きます。</p>
+      </header>
+      <section class="visual-stage reveal" aria-label="Celebration of Nothing">
+        <canvas data-art="fireworks" role="img" aria-label="何も達成していないことを祝おう。好きな場所をタップすると花火が開きます。">この作品の表示には Canvas が必要です。</canvas>
+      </section>
+      <div class="art-controls">
+        <button class="pill" data-regenerate type="button">祝う <span aria-hidden="true">↻</span></button>
+        <button class="ghost" data-freeze type="button">一時停止</button>
+        <label class="speed-label">速度
+          <input id="speed" data-speed-range type="range" min="0.25" max="2.5" value="1" step="0.25">
+          <output data-speed-value for="speed">1×</output>
+        </label>
+      </div>
+      <div class="art-readout">
+        <span data-art-status role="status">準備中</span>
+        <span data-seed></span>
+      </div>
+      <noscript>作品を動かすには JavaScript を有効にしてください。</noscript>
+      <nav class="art-navigation" aria-label="作品を巡る">
+        <a class="art-link" rel="prev" href="stamp.html">
+          <span>← 前の作品 23</span>
+          <strong lang="en">Official Nothing</strong>
+        </a>
+        <a class="all-works" href="index.html#work-fireworks">全作品</a>
+        <a class="art-link" rel="next" href="button.html">
+          <span>次の作品 01 →</span>
+          <strong lang="en">The Button.</strong>
+        </a>
+      </nav>
+    </main>
+    <footer class="footer">
+      <span>POINTLESS DELUXE © 2026</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,1 +1,64 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171915"><meta name="description" content="何もしないことを最高に美しく。"><title>The button | POINTLESS DELUXE</title><link rel="stylesheet" href="style.css"><script src="main.js" defer></script><script src="experiments.js" defer></script></head><body ><div class="transition" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div><div class="shell"><nav class="nav" aria-label="メインナビゲーション"><a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a><div class="nav-links"><a href="index.html">HOME</a><a href="button.html" aria-current="page">BUTTON</a><a href="clock.html">TIME</a><a href="index.html#collection">COLLECTION</a></div><span class="nav-clock" data-clock>00:00:00</span></nav><main><header class="page-head"><div class="eyebrow reveal">EXPERIMENT 01 / PRESS</div><h1 class="page-title reveal">The <em>button.</em></h1><p class="intro reveal">クリックすると、無意味な回数がひとつ増える。以上。</p></header><section class="stage reveal"><span class="stage-meta">OBJECT 01 / PRESSURE OBSERVATION</span><div class="button-stack"><button class="big-button" type="button">PRESS<br>ME.</button><div class="count">TOTAL NOTHING / <span data-count>000000</span></div></div></section><div class="stage-footer"><span data-result role="status">何もしない準備ができました。</span><button class="ghost" data-reset>回数をリセット ↺</button></div></main><footer class="footer"><span>POINTLESS DELUXE © 2026</span><span>NOTHING, BUT MAKE IT NICE.</span></footer></div></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="押すたびに、押した回数だけが増えます。">
+  <title>The Button. | POINTLESS DELUXE</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+</head>
+<body id="top" data-page="button" style="--accent:#dbff41;--art-bg:#20251b">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="shell">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="button.html" aria-current="page">BUTTON</a>
+        <a href="clock.html">TIME</a>
+        <a href="index.html#collection">COLLECTION</a>
+      </div>
+      <time class="nav-clock" data-clock aria-label="端末の時刻">--:--:--</time>
+    </nav>
+    <main id="main">
+      <header class="page-head">
+        <div class="art-meta reveal">
+          <span class="eyebrow">OBJECT / PRESS</span>
+          <span class="index-mark"><b>01</b> / 24</span>
+        </div>
+        <h1 class="page-title reveal" lang="en">The <em>Button.</em></h1>
+        <p class="intro reveal">押すたびに、押した回数だけが増えます。</p>
+      </header>
+      <section class="stage reveal" aria-label="ボタンと累計回数">
+        <div class="button-stack">
+          <button class="big-button" type="button" aria-label="押す">PRESS<br>ME.</button>
+          <div class="count">TOTAL NOTHING <output data-count aria-label="押した回数">000000</output></div>
+        </div>
+      </section>
+      <div class="stage-footer">
+        <span data-result role="status">何もしない準備ができました。</span>
+        <button class="ghost" data-reset type="button">回数をリセット ↺</button>
+      </div>
+      <noscript>作品を動かすには JavaScript を有効にしてください。</noscript>
+      <nav class="art-navigation" aria-label="作品を巡る">
+        <a class="art-link" rel="prev" href="fireworks.html">
+          <span>← 前の作品 24</span>
+          <strong lang="en">Celebration of Nothing</strong>
+        </a>
+        <a class="all-works" href="index.html#work-button">全作品</a>
+        <a class="art-link" rel="next" href="clock.html">
+          <span>次の作品 02 →</span>
+          <strong lang="en">Time Passes.</strong>
+        </a>
+      </nav>
+    </main>
+    <footer class="footer">
+      <span>POINTLESS DELUXE © 2026</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

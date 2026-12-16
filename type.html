@@ -1,1 +1,70 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171915"><meta name="description" content="何もしないことを最高に美しく。"><title>Unreadable Type | POINTLESS DELUXE</title><link rel="stylesheet" href="style.css"><script src="main.js" defer></script><script src="experiments.js" defer></script></head><body class="art-page" style="--accent:#ffdc44;--art-bg:#171713" data-page="type"><div class="transition" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div><div class="shell"><nav class="nav" aria-label="メインナビゲーション"><a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a><div class="nav-links"><a href="index.html">HOME</a><a href="button.html">BUTTON</a><a href="clock.html">TIME</a><a href="index.html#collection">COLLECTION</a></div><span class="nav-clock" data-clock>00:00:00</span></nav><main><header class="page-head visual-head"><div><div class="eyebrow reveal">TYPE / KINETIC</div><h1 class="page-title visual-title reveal">Unreadable Type</h1><p class="intro reveal">読む必要のない文字の群れ。ひたすら組み替わる活字。</p></div><div class="index-mark reveal">20<span> / 24</span></div></header><section class="visual-stage reveal" aria-label="Unreadable Type の動く作品"><canvas data-art="type" aria-label="読む必要のない文字の群れ。ひたすら組み替わる活字。"></canvas><div class="canvas-top"><span><i></i> TYPE / KINETIC</span><span data-seed>SEED —</span></div><div class="canvas-bottom"><span data-art-status role="status">LIVE / 観察中</span><span>再生成で変化</span></div></section><div class="art-controls"><button class="pill" data-regenerate>文字を並べ替える<span>↻</span></button><button class="ghost" data-freeze aria-pressed="false">一時停止</button><label class="speed-label">速度 <input data-speed-range aria-label="アニメーション速度" type="range" min="0.25" max="2.5" value="1" step="0.25"></label></div><nav class="art-navigation" aria-label="次の作品"><a href="echo.html" class="art-link">← <span>Afterimage</span></a><a href="index.html#collection" class="art-link">全作品</a><a href="dunes.html" class="art-link"><span>Dunes of Data</span> →</a></nav></main><footer class="footer"><span>POINTLESS DELUXE © 2026</span><span>NOTHING, BUT MAKE IT NICE.</span></footer></div></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="意味を読み取る前に、どこかへ流れていく活字。">
+  <title>Unreadable Type | POINTLESS DELUXE</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+  <script src="experiments.js?v=3" defer></script>
+</head>
+<body id="top" data-page="type" style="--accent:#ffdc44;--art-bg:#171713">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="shell">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="logo" href="index.html" aria-label="Pointless Deluxe ホーム">P<i>.</i>D</a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="button.html">BUTTON</a>
+        <a href="clock.html">TIME</a>
+        <a href="index.html#collection">COLLECTION</a>
+      </div>
+      <time class="nav-clock" data-clock aria-label="端末の時刻">--:--:--</time>
+    </nav>
+    <main id="main">
+      <header class="page-head">
+        <div class="art-meta reveal">
+          <span class="eyebrow">TYPE / KINETIC</span>
+          <span class="index-mark"><b>20</b> / 24</span>
+        </div>
+        <h1 class="page-title reveal" lang="en">Unreadable Type</h1>
+        <p class="intro reveal">意味を読み取る前に、どこかへ流れていく活字。</p>
+      </header>
+      <section class="visual-stage reveal" aria-label="Unreadable Type">
+        <canvas data-art="type" role="img" aria-label="意味を読み取る前に、どこかへ流れていく活字。">この作品の表示には Canvas が必要です。</canvas>
+      </section>
+      <div class="art-controls">
+        <button class="pill" data-regenerate type="button">文字を並べ替える <span aria-hidden="true">↻</span></button>
+        <button class="ghost" data-freeze type="button">一時停止</button>
+        <label class="speed-label">速度
+          <input id="speed" data-speed-range type="range" min="0.25" max="2.5" value="1" step="0.25">
+          <output data-speed-value for="speed">1×</output>
+        </label>
+      </div>
+      <div class="art-readout">
+        <span data-art-status role="status">準備中</span>
+        <span data-seed></span>
+      </div>
+      <noscript>作品を動かすには JavaScript を有効にしてください。</noscript>
+      <nav class="art-navigation" aria-label="作品を巡る">
+        <a class="art-link" rel="prev" href="echo.html">
+          <span>← 前の作品 19</span>
+          <strong lang="en">Afterimage</strong>
+        </a>
+        <a class="all-works" href="index.html#work-type">全作品</a>
+        <a class="art-link" rel="next" href="dunes.html">
+          <span>次の作品 21 →</span>
+          <strong lang="en">Dunes of Data</strong>
+        </a>
+      </nav>
+    </main>
+    <footer class="footer">
+      <span>POINTLESS DELUXE © 2026</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

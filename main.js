@@ -1,15 +1,207 @@
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clock=()=>new Date().toLocaleTimeString('ja-JP',{hour12:false});
-function tick(){const t=clock();document.querySelectorAll('[data-clock]').forEach(e=>e.textContent=t);const d=new Date();document.querySelector('[data-date]')?.replaceChildren(d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}));const p=document.querySelector('.clock-progress');if(p){p.style.transition=d.getSeconds()===0?'none':'';p.style.width=(d.getSeconds()/60*100)+'%';}}
-tick();setInterval(tick,1000);
-document.querySelectorAll('.reveal').forEach((el,i)=>el.style.setProperty('--delay',Math.min(i*90,350)+'ms'));
-const curtain=document.querySelector('.transition');document.querySelectorAll('a[href*=".html"]').forEach(a=>a.addEventListener('click',e=>{if(reduced||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(curtain.classList.contains('leave'))return;curtain.classList.add('leave');setTimeout(()=>location.href=a.href,515)}));window.addEventListener('pageshow',()=>curtain?.classList.remove('leave'));
-const scene=document.querySelector('.scene');
-if(scene){const rotor=scene.querySelector('.rotor');const canvas=document.createElement('canvas');const W=2048,H=440;canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');c.fillStyle='#11150d';c.fillRect(0,0,W,H);c.fillStyle='#283817';c.fillRect(0,12,W,3);c.fillRect(0,H-16,W,3);const rows=[{text:' ABSOLUTELY NOTHING  •  ',y:140,size:108,fill:'#dbff41'},{text:' NO NEWS IS GOOD NEWS  /  ',y:255,size:83,fill:'#f0f1df'},{text:' EVERYTHING IS FINE  +  ',y:375,size:84,fill:'#dbff41'}];for(const r of rows){c.font='900 '+r.size+'px monospace';c.fillStyle=r.fill;let x=0;const str=r.text.repeat(4);const unit=c.measureText(r.text).width;const repeats=Math.ceil(W/unit);c.save();c.scale(W/(unit*repeats),1);for(let i=0;i<repeats;i++)c.fillText(r.text,unit*i,r.y);c.restore()}c.fillStyle='#0a100b75';for(let y=0;y<H;y+=6)c.fillRect(0,y,W,2);let image=canvas.toDataURL();const N=64;for(let i=0;i<N;i++){const p=document.createElement('i');p.className='panel';p.style.setProperty('--angle',i*360/N+'deg');p.style.backgroundImage='url('+image+')';p.dataset.i=i;rotor.append(p)}const resize=()=>{const r=Math.min(168,scene.clientWidth*.30),h=r*1.25,w=2*r*Math.tan(Math.PI/N);scene.style.setProperty('--r',r+'px');scene.style.setProperty('--h',h+'px');scene.style.setProperty('--pw',w+.5+'px');scene.style.setProperty('--tw',w*N+'px');rotor.querySelectorAll('.panel').forEach(p=>p.style.setProperty('--offset',-Number(p.dataset.i)*w+'px'))};new ResizeObserver(resize).observe(scene);resize()}
-const button=document.querySelector('.big-button');if(button){let count=0;try{count=Number(localStorage.getItem('pd-count')||0)||0}catch{}const output=document.querySelector('[data-count]');const update=()=>output.textContent=String(count).padStart(6,'0');update();button.addEventListener('click',()=>{count++;try{localStorage.setItem('pd-count',count)}catch{}update();if(!reduced){const p=document.createElement('div');p.className='pulse';document.querySelector('.stage').append(p);p.addEventListener('animationend',()=>p.remove(),{once:true})}document.querySelector('[data-result]').textContent=['何も起こりませんでした。','今回も異常なし。','見事に無意味です。','完璧な無駄でした。'][count%4]});document.querySelector('[data-reset]').addEventListener('click',()=>{count=0;try{localStorage.removeItem('pd-count')}catch{}update();document.querySelector('[data-result]').textContent='何もしない準備ができました。'})}
+(() => {
+  'use strict';
 
-const progress=document.querySelector('.scroll-progress');
-const updateProgress=()=>{if(progress)progress.style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'};
-addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
-if(!reduced&&'IntersectionObserver' in window){const list=document.querySelectorAll('.gallery-card');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('entering');e.target.classList.add('entered');observer.unobserve(e.target)}}),{rootMargin:'0px 0px 45px 0px'});list.forEach(el=>{el.classList.add('entering');observer.observe(el)})}
-const randomBtn=document.querySelector('[data-random]');randomBtn?.addEventListener('click',()=>{const links=[...document.querySelectorAll('.gallery-card')];if(!links.length)return;const href=links[Math.floor(Math.random()*links.length)].href;if(reduced){location.href=href;return}curtain.classList.add('leave');setTimeout(()=>location.href=href,515)});
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const clocks = all('[data-clock]');
+  const date = $('[data-date]');
+  const seconds = $('.clock-progress');
+  const dateFormat = new Intl.DateTimeFormat('ja-JP', {
+    year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+  });
+  let clockTimer;
+
+  function tick() {
+    clearTimeout(clockTimer);
+    if (document.hidden) return;
+    const now = new Date();
+    const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map(n => String(n).padStart(2, '0')).join(':');
+    for (const clock of clocks) {
+      clock.textContent = time;
+      if (clock.tagName === 'TIME') clock.dateTime = time;
+    }
+    if (date) date.textContent = dateFormat.format(now);
+    if (seconds) {
+      seconds.style.transition = now.getSeconds() ? '' : 'none';
+      seconds.style.transform = 'scaleX(' + now.getSeconds() / 60 + ')';
+    }
+    clockTimer = setTimeout(tick, 1008 - now.getMilliseconds());
+  }
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+
+  // Keep same-document links and history entirely in the browser's hands.
+  // Cross-document wipes use CSS View Transitions, without a navigation timeout.
+  const progress = $('.scroll-progress');
+  function updateProgress() {
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const fraction = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+    progress.style.transform = 'scaleX(' + fraction + ')';
+  }
+  window.addEventListener('scroll', updateProgress, {passive: true});
+  window.addEventListener('resize', updateProgress);
+  window.addEventListener('pageshow', updateProgress);
+  updateProgress();
+
+  const cards = all('.gallery-card');
+  const random = $('[data-random]');
+  if (random && cards.length) {
+    random.hidden = false;
+    random.addEventListener('click', () => {
+      const card = cards[Math.floor(Math.random() * cards.length)];
+      location.assign(card.href);
+    });
+    if (!motion.matches && 'IntersectionObserver' in window) {
+      const arrival = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const card = entry.target;
+          if (!card.matches(':target, :focus') && !motion.matches && card.animate) {
+            card.animate([
+              {opacity: .25, translate: '0 20px'},
+              {opacity: 1, translate: '0 0'}
+            ], {duration: 620, easing: 'cubic-bezier(.16,1,.3,1)'});
+          }
+          arrival.unobserve(card);
+        }
+      }, {rootMargin: '80px'});
+      cards.forEach(card => arrival.observe(card));
+    }
+  }
+  const current = $('.nav-links a[aria-current]');
+  if (document.body.dataset.page === 'index') {
+    const collection = $('.nav-links a[href="#collection"]');
+    const markSection = () => {
+      const inGallery = location.hash === '#collection' || location.hash.startsWith('#work-');
+      const [oldLink, newLink] = inGallery ? [current, collection] : [collection, current];
+      oldLink.removeAttribute('aria-current');
+      newLink.setAttribute('aria-current', inGallery ? 'location' : 'page');
+    };
+    addEventListener('hashchange', markSection);
+    markSection();
+  }
+
+  function buildSign(scene) {
+    const rotor = scene.querySelector('.rotor');
+    const texture = document.createElement('canvas');
+    const width = texture.width = 3072;
+    const height = texture.height = 600;
+    const c = texture.getContext('2d');
+    if (!c) return;
+    c.fillStyle = '#0d110c';
+    c.fillRect(0, 0, width, height);
+    const copy = [
+      [' ABSOLUTELY NOTHING  • ', 175, 150, '#dbff41'],
+      [' NO NEWS IS GOOD NEWS  / ', 346, 131, '#eff3dc'],
+      [' EVERYTHING IS FINE  + ', 522, 141, '#dbff41']
+    ];
+    for (const [text, y, size, ink] of copy) {
+      c.save();
+      c.font = '900 ' + size + 'px monospace';
+      c.scale(width / (2 * c.measureText(text).width), 1);
+      c.fillStyle = ink;
+      c.shadowColor = ink;
+      c.shadowBlur = 5;
+      c.fillText(text + text, 0, y);
+      c.restore();
+    }
+    c.fillStyle = '#050b0870';
+    for (let y = 0; y < height; y += 8) c.fillRect(0, y, width, 2);
+    for (let x = 0; x < width; x += 8) c.fillRect(x, 0, 1, height);
+    c.fillStyle = '#5a6540';
+    for (const y of [12, height - 15]) c.fillRect(0, y, width, 3);
+
+    const n = 64;
+    rotor.style.setProperty('--texture', 'url(' + texture.toDataURL() + ')');
+    for (let i = 0; i < n; i++) {
+      const panel = document.createElement('i');
+      panel.className = 'panel';
+      panel.style.setProperty('--angle', i * 360 / n + 'deg');
+      panel.style.setProperty('--offset', 'calc(-' + i + ' * var(--step))');
+      rotor.append(panel);
+    }
+    function fit() {
+      const r = Math.min(190, scene.clientWidth * .335, scene.clientHeight * .37);
+      scene.style.setProperty('--r', r + 'px');
+      scene.style.setProperty('--h', r * 1.25 + 'px');
+      scene.style.setProperty('--step', 2 * r * Math.tan(Math.PI / n) + 'px');
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(scene);
+    else window.addEventListener('resize', fit);
+    fit();
+
+    const toggle = $('[data-motion]');
+    let stopped = motion.matches;
+    const showState = () => {
+      document.body.dataset.motion = stopped ? 'still' : 'play';
+      toggle.textContent = stopped ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', '電光掲示板と帯の動きを' + (stopped ? '再開する' : '止める'));
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => { stopped = !stopped; showState(); });
+    motion.addEventListener?.('change', () => { stopped = motion.matches; showState(); });
+    showState();
+    if ('IntersectionObserver' in window) {
+      const visibility = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.classList.toggle('offscreen', !entry.isIntersecting);
+      });
+      visibility.observe(scene);
+      visibility.observe($('.marquee'));
+    }
+  }
+
+  const scene = $('.scene');
+  if (scene) buildSign(scene);
+
+  const button = $('.big-button');
+  if (!button) return;
+  const countLabel = $('[data-count]');
+  const message = $('[data-result]');
+  const responses = ['何も起こりませんでした。', '今回も異常なし。', '見事に無意味です。', '完璧な無駄でした。'];
+  const storageKey = 'pd-count';
+  let count = 0;
+  function paintCount() {
+    countLabel.textContent = String(count).padStart(6, '0');
+  }
+  function restoreCount() {
+    try {
+      const saved = Number(localStorage.getItem(storageKey));
+      count = Number.isSafeInteger(saved) && saved >= 0 ? saved : 0;
+    } catch { /* Keep the counter usable when storage is blocked. */ }
+    paintCount();
+  }
+  function saveCount() {
+    try {
+      if (count) localStorage.setItem(storageKey, String(count));
+      else localStorage.removeItem(storageKey);
+    } catch { /* Session-only count. */ }
+    paintCount();
+  }
+  restoreCount();
+  addEventListener('pageshow', event => { if (event.persisted) restoreCount(); });
+  addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) restoreCount();
+  });
+  button.addEventListener('click', () => {
+    count++;
+    saveCount();
+    message.textContent = responses[(count - 1) % responses.length];
+    if (motion.matches || !button.animate) return;
+    const ring = document.createElement('span');
+    ring.className = 'pulse';
+    button.parentElement.append(ring);
+    const animation = ring.animate([
+      {transform: 'scale(1)', opacity: .8}, {transform: 'scale(3)', opacity: 0}
+    ], {duration: 1100, easing: 'cubic-bezier(.17,.81,.26,1)'});
+    animation.onfinish = animation.oncancel = () => ring.remove();
+  });
+  $('[data-reset]').addEventListener('click', () => {
+    count = 0;
+    saveCount();
+    message.textContent = '何もしない準備ができました。';
+    all('.pulse').forEach(el => el.remove());
+  });
+})();
