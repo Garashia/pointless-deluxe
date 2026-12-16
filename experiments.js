@@ -700,7 +700,7 @@ function mount(canvas) {
   let seed = Math.floor(Math.random() * 100000);
   let time = oneShot ? (motion.matches ? duration : 0) : 2.1;
   let speed = 1, paused = motion.matches, inView = true;
-  let frameId = null, previous = 0, nextTrail = 0;
+  let frameId = null, previous = 0, nextTrail = 0, finishTimer;
   let box = null, reveal = null;
 
   function draw() {
@@ -737,8 +737,18 @@ function mount(canvas) {
   function canRun() {
     return !paused && !document.hidden && inView && time < duration;
   }
+  function finish() {
+    if (!canRun()) return;
+    time = duration;
+    draw();
+    updateStatus();
+    syncPlayback();
+  }
   function syncPlayback() {
+    clearTimeout(finishTimer);
     if (canRun()) {
+      // If the browser delays painting the final frame, still show the result on time.
+      if (oneShot) finishTimer = setTimeout(finish, Math.ceil((duration - time) * 1000 / speed));
       if (frameId === null) {
         previous = performance.now();
         frameId = requestAnimationFrame(frame);
@@ -774,8 +784,10 @@ function mount(canvas) {
     if (mode === 'echo' && target.active && time >= nextTrail) trail(point.x,point.y);
     while (point.trail.length && time - point.trail[0].time > 2.4) point.trail.shift();
     draw();
-    if (time >= duration) updateStatus();
-    else frameId = requestAnimationFrame(frame);
+    if (time >= duration) {
+      clearTimeout(finishTimer);
+      updateStatus();
+    } else frameId = requestAnimationFrame(frame);
   }
 
   const responds = ['bauhaus','noise','orbit','tunnel','waves','gravity','moire','bloom','constellation','ink','echo','fireworks'];
@@ -861,7 +873,7 @@ function mount(canvas) {
     updateStatus();
     syncPlayback();
   });
-  slider.addEventListener('input',updateRate);
+  slider.addEventListener('input',() => {updateRate(); syncPlayback();});
   motion.addEventListener?.('change',event => {
     if (!event.matches) return;
     paused = true;

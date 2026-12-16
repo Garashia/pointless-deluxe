@@ -10,7 +10,7 @@
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 * {box-sizing: border-box}
-html {scroll-behavior: smooth; scroll-padding-block-start: 20px; scrollbar-gutter: stable}
+html {scroll-padding-block-start: 20px; scrollbar-gutter: stable}
 body {
   margin: 0;
   background: var(--dark);
@@ -269,23 +269,24 @@ button {touch-action: manipulation}
   from {opacity: 0; transform: translateY(18px)}
   to {opacity: 1; transform: none}
 }
-@keyframes wipe {from {clip-path: inset(100% 0 0)} to {clip-path: inset(0)}}
-@keyframes retreat {to {clip-path: inset(0 0 100% 0); transform: translateY(-3%)}}
+@keyframes uncover {
+  from {transform: translateY(0)}
+  to {transform: translateY(-101%)}
+}
 @media(prefers-reduced-motion: no-preference) {
-  @view-transition {navigation: auto}
-  /* The snapshots must not intercept a second navigation or a control tap. */
-  ::view-transition, ::view-transition-group(root), ::view-transition-image-pair(root),
-  ::view-transition-old(root), ::view-transition-new(root) {pointer-events: none}
-  ::view-transition-group(root) {background: var(--lime)}
-  ::view-transition-old(root) {animation: retreat .46s cubic-bezier(.7,0,.3,1) both}
-  ::view-transition-new(root) {animation: wipe .46s .055s cubic-bezier(.7,0,.3,1) both}
+  /* Only the artwork is masked. Links and controls never move under a page snapshot. */
+  .visual-stage::after, .stage::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: var(--dark); border-bottom: 3px solid var(--accent);
+    transform: translateY(-101%); animation: uncover .66s .05s cubic-bezier(.68,0,.18,1) backwards;
+  }
   .reveal {animation: emerge .78s var(--ease) backwards}
   .hero h1, .page-title {animation-delay: 60ms}
   .hero p, .intro {animation-delay: 110ms}
-  .hero .pill, .art, .visual-stage, .stage {animation-delay: 155ms}
+  .hero .pill, .art {animation-delay: 155ms}
+  .visual-stage.reveal, .stage.reveal {animation: none}
 }
 @media(prefers-reduced-motion: reduce) {
-  html {scroll-behavior: auto}
   *, *::before, *::after {transition: none !important}
   body:not([data-motion="play"]) :is(.rotor,.marquee div) {animation-play-state: paused}
   .gallery-card:hover, .gallery-card:hover canvas, .pill:hover {transform: none}

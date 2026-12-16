@@ -34,7 +34,6 @@
   tick();
 
   // Keep same-document links and history entirely in the browser's hands.
-  // Cross-document wipes use CSS View Transitions, without a navigation timeout.
   const progress = $('.scroll-progress');
   function updateProgress() {
     const range = document.documentElement.scrollHeight - innerHeight;
