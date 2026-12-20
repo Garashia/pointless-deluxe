@@ -45,3 +45,9 @@
 このディレクトリで `python -m http.server 8000` を実行して、ブラウザで `http://localhost:8000/` を開きます。外部ライブラリやビルドは不要です。
 
 GitHub Pages の公開元は `main` のルートです。各作品は個別の HTML を持ち、共通処理は `main.js`、描画と再生は `experiments.js`、表示は `style.css` に分かれています。
+
+## 制作について / AI-generated project
+
+本プロジェクトは、Garashia の指示に基づき、ChatGPT（OpenAI）が生成・実装しました。
+
+This project was generated and developed by ChatGPT (OpenAI) following Garashia's directions.
